@@ -1,6 +1,6 @@
 {
   "name": "99plug-finops-cli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency FinOps CLI & GitHub Action that scans package.json, requirements.txt, and docker-compose.yml for expensive closed-SaaS SDKs and calculates 3-year open-source self-hosting savings.",
   "type": "module",
   "bin": {
