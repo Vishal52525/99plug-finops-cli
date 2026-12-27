@@ -1,0 +1,23 @@
+name: '99plug SaaS FinOps & Open-Source Swap Audit'
+description: 'Scan your repo dependencies for expensive proprietary SaaS SDKs and print a 3-year open-source replacement TCO table in GitHub Actions.'
+author: 'Vishal Singh (99plug.com)'
+branding:
+  icon: 'dollar-sign'
+  color: 'green'
+
+inputs:
+  directory:
+    description: 'Directory to scan (defaults to repository root)'
+    required: false
+    default: '.'
+  seats:
+    description: 'Team seat count for 3-year SaaS TCO modeling'
+    required: false
+    default: '25'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run 99plug FinOps Audit
+      shell: bash
+      run: node "${{ github.action_path }}/bin/cli.mjs" "${{ inputs.directory }}" --seats="${{ inputs.seats }}" --ci

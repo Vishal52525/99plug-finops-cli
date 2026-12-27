@@ -1,0 +1,29 @@
+{
+  "name": "99plug-finops-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency FinOps CLI & GitHub Action that scans package.json, requirements.txt, and docker-compose.yml for expensive closed-SaaS SDKs and calculates 3-year open-source self-hosting savings.",
+  "type": "module",
+  "bin": {
+    "99plug-finops": "./bin/cli.mjs"
+  },
+  "keywords": [
+    "finops",
+    "open-source",
+    "saas",
+    "tco",
+    "self-hosted",
+    "mcp",
+    "github-action",
+    "cli"
+  ],
+  "homepage": "https://99plug.com/open-source-alternatives",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vishal52525/99plug-finops-cli.git"
+  },
+  "author": "Vishal Singh <vishal@99plug.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
