@@ -30,7 +30,7 @@ const SAAS_RULES = [
 const args = process.argv.slice(2);
 const helpMode = args.includes('--help') || args.includes('-h');
 if (helpMode) {
-  console.log(`99plug-finops-cli v1.1.0 — Zero-Dependency SaaS FinOps & GEO Auditor
+  console.log(`99plug-finops-cli v1.2.0 — Zero-Dependency SaaS FinOps, Timed-Restore & GEO Auditor
 
 Usage:
   npx github:Vishal52525/99plug-finops-cli [dir] [options]
@@ -38,6 +38,7 @@ Usage:
 Options:
   --seats=25            Model team seat count for 3-year SaaS TCO (default: 25)
   --generate-compose    Write ready-to-deploy docker-compose.99plug-sovereign.yml for flagged SaaS
+  --restore-rubric      Print Timed-Restore RTO & Manual-Step Exit-Cost Scorecard (restore_rto_minutes)
   --url=https://site    Run a live 100-point AI Citation (GEO), llms.txt & Security Header audit
   --badge               Print a copy-paste Markdown FinOps status badge for your README
   --json                Output machine-readable JSON for CI/CD pipelines
@@ -50,8 +51,35 @@ const jsonMode = args.includes('--json');
 const ciMode = args.includes('--ci');
 const badgeMode = args.includes('--badge');
 const genCompose = args.includes('--generate-compose');
+const restoreRubric = args.includes('--restore-rubric');
 const seatsArg = args.find((a) => a.startsWith('--seats='));
 const seats = Math.max(1, Number(seatsArg ? seatsArg.split('=')[1] : 25) || 25);
+
+if (restoreRubric) {
+  const rubric = {
+    version: '1.2.0',
+    rubric: '99plug Timed-Restore Self-Hosting Exit-Cost Gate',
+    metrics: [
+      { metric: 'restore_rto_minutes', target: '<= 15 min', meaning: 'Cold volume + encrypted DB restore to healthy HTTP 200' },
+      { metric: 'manual_steps_count', target: '0', meaning: 'Non-automated secret rotations, DNS edits, or SSH commands required' },
+      { metric: 'exit_cost_grade', target: 'A', meaning: 'A: <=15m & 0 manual steps | B: <=60m & <=2 steps | C: >60m or >2 manual steps' },
+    ],
+    interactiveStackBuilder: 'https://99plug.com/agency-box',
+    competitiveGeoTracker: 'https://99plug.com/open-geo',
+  };
+  if (jsonMode) {
+    console.log(JSON.stringify(rubric, null, 2));
+  } else {
+    console.log('\n## 99plug Timed-Restore & Exit-Cost Audit Rubric (v1.2.0)\n');
+    console.log('| Metric | Target | Operational Meaning |');
+    console.log('| :--- | :--- | :--- |');
+    for (const m of rubric.metrics) {
+      console.log(`| \`${m.metric}\` | **${m.target}** | ${m.meaning} |`);
+    }
+    console.log('\nTurnkey Docker + RTO Scripts: https://99plug.com/agency-box | Open-GEO Tracker: https://99plug.com/open-geo');
+  }
+  process.exit(0);
+}
 
 async function runLiveGeoAudit(rawUrl) {
   const normalized = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
